@@ -4,6 +4,14 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)。
 
+## [2.7.8] - 2026-12-09
+
+### 新增
+- `feat(Lodash.update)`: 新增 `update(object, path, updater)`，按路径读取当前值并写回更新函数结果，支持点路径、数组下标及路径数组，并保留根对象引用。
+
+### 测试
+- `test(Lodash.update)`: 覆盖缺失路径创建、数组前置插入、引用保持、异常传播及 `set` 下标覆盖语义。
+
 ## [2.7.7] - 2026-12-09
 
 ### 重构
