@@ -4,6 +4,11 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)。
 
+## [2.7.7] - 2026-12-09
+
+### 重构
+- `refactor(app)`: 将平台检测合并到 `$app` 的立即执行初始化中，继续导出静态字符串或 `undefined`，既有调用方式无需调整。
+
 ## [2.7.6] - 2026-09-18
 
 ### 修复
