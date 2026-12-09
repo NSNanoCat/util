@@ -83,6 +83,17 @@ export class Lodash {
 	static unescape(string: string): string;
 
 	/**
+	 * 按路径读取当前值，并将更新函数的返回值写回同一路径。
+	 * Read the current value by path and set the updater's returned value back to the same path.
+	 *
+	 * @param object 目标对象 / Target object.
+	 * @param path 路径表达式 / Path expression.
+	 * @param updater 接收当前值并返回新值的函数 / Function receiving the current value and returning the new value.
+	 * @returns 修改后的原对象 / Mutated original object.
+	 */
+	static update<T extends Record<string, unknown>>(object: T, path: string | string[], updater: (currentValue: any) => any): T;
+
+	/**
 	 * 删除对象中的嵌套路径值。
 	 * Delete a nested value by path.
 	 *

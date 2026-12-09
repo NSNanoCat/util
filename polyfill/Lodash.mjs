@@ -242,6 +242,29 @@ export class Lodash {
 	}
 
 	/**
+	 * 按路径读取当前值，并将更新函数的返回值写回同一路径。
+	 * Read the current value by path and set the updater's returned value back to the same path.
+	 *
+	 * 直接修改并返回原对象；更新函数同步调用一次，当前值不存在时接收 undefined。
+	 * Mutates and returns the original object; the updater is called synchronously once and receives undefined for missing values.
+	 * `set("items.0", value)` 会覆盖首项；数组是否插入元素取决于更新函数返回的数组内容。
+	 * `set("items.0", value)` replaces the first item; array insertion depends on the array returned by the updater.
+	 *
+	 * @param {object} object 目标对象 / Target object.
+	 * @param {string|string[]} path 路径 / Path.
+	 * @param {function(*): *} updater 接收当前值并返回新值的函数 / Function receiving the current value and returning the new value.
+	 * @returns {object}
+	 * @see {@link https://lodash.com/docs/#update lodash.update}
+	 * @see {@link https://www.lodashjs.com/docs/lodash.update lodash.update (中文)}
+	 * @example
+	 * const shelf = { items: [{ id: "old" }] };
+	 * Lodash.update(shelf, "items", items => [{ id: "new" }, ...(items ?? [])]);
+	 */
+	static update(object, path, updater) {
+		return Lodash.set(object, path, updater(Lodash.get(object, path)));
+	}
+
+	/**
 	 * 删除对象路径对应的值。
 	 * Remove value by object path.
 	 *

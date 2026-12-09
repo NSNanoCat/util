@@ -590,6 +590,10 @@ console.log(data); // { a: { b: 1 } }
 
 const value = _.get(data, "a.b", 0);
 console.log(value); // 1
+
+const shelf = { items: [{ id: "old" }] };
+_.update(shelf, "items", current => [{ id: "new" }, ...(current ?? [])]);
+console.log(shelf.items.map(item => item.id)); // ["new", "old"]
 ```
 
 示例对应的 lodash 官方文档页面：
@@ -599,6 +603,9 @@ console.log(value); // 1
 - `get(object, path, defaultValue)`
   - 官方文档：https://lodash.com/docs/#get
   - 中文文档：https://www.lodashjs.com/docs/lodash.get
+- `update(object, path, updater)`
+  - 官方文档：https://lodash.com/docs/#update
+  - 中文文档：https://www.lodashjs.com/docs/lodash.update
 
 当前实现包含：
 - `escape(string)`
@@ -606,6 +613,7 @@ console.log(value); // 1
 - `toPath(value)`
 - `get(object, path, defaultValue)`
 - `set(object, path, value)`
+- `update(object, path, updater)`
 - `unset(object, path)`
 - `pick(object, paths)`
 - `omit(object, paths)`
@@ -627,6 +635,9 @@ console.log(value); // 1
 - `set(object, path, value)`
   - 官方文档：https://lodash.com/docs/#set
   - 中文文档：https://www.lodashjs.com/docs/lodash.set
+- `update(object, path, updater)`
+  - 官方文档：https://lodash.com/docs/#update
+  - 中文文档：https://www.lodashjs.com/docs/lodash.update
 - `unset(object, path)`
   - 官方文档：https://lodash.com/docs/#unset
   - 中文文档：https://www.lodashjs.com/docs/lodash.unset
@@ -649,10 +660,17 @@ console.log(value); // 1
 | `toPath` | `value: string` | `string[]` | `a[0].b` -> `['a','0','b']` |
 | `get` | `object?: object, path?: string\\|string[], defaultValue?: any` | `any` | 路径读取 |
 | `set` | `object: object, path: string\\|string[], value: any` | `object` | 路径写入（会创建中间层） |
+| `update` | `object: object, path: string\\|string[], updater: Function` | `object` | 读取路径值并将 updater 的返回值写回（会修改原对象） |
 | `unset` | `object?: object, path?: string\\|string[]` | `boolean` | 删除路径并返回结果 |
 | `pick` | `object?: object, paths?: string\\|string[]` | `object` | 挑选 key（仅第一层） |
 | `omit` | `object?: object, paths?: string\\|string[]` | `object` | 删除 key（会修改原对象） |
 | `merge` | `object: object, ...sources: object[]` | `object` | 深合并（非完整 lodash 行为） |
+
+`set` 与 `update` 的数组语义：
+- `_.set(shelf, "items.0", value)` 会覆盖首项，不会让已有元素后移。
+- `_.update(shelf, "items", current => [value, ...(current ?? [])])` 通过返回新数组实现前置插入。
+- `update` 同步调用一次 updater；当前值不存在时传入 `undefined`，缺失路径按 `set` 的规则创建。
+- `update` 不自动去重、排序或插入；这些行为由 updater 决定。updater 直接返回当前数组时保留原数组引用。
 
 `merge` 行为（与 lodash 官方有差异）：
 - 深度合并 Plain Object。
